@@ -1,0 +1,21 @@
+{
+  "name": "react-vitek",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "19-10-hybrid/ClientApp/react",
+    "21-10-students",
+    "02-11-context",
+    "04-11-forms",
+    "09-11-tracker",
+    "19-10-hybrid/ClientApp/angular",
+    "16-11-favorites",
+    "23-11-notes"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

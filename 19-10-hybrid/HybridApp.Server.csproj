@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DefaultItemExcludes>$(DefaultItemExcludes);ClientApp/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <Target Name="PublishClients" AfterTargets="ComputeFilesToPublish">
+    <Exec WorkingDirectory=".." Command="npm ci --no-audit --no-fund" />
+    <Exec WorkingDirectory=".." Command="npm run build -w hybrid-react" />
+    <Exec WorkingDirectory=".." Command="npm run build -w hybrid-angular" />
+    <ItemGroup>
+      <ReactFiles Include="ClientApp/react/dist/**/*" />
+      <AngularFiles Include="ClientApp/angular/dist/hybrid-angular/browser/**/*" />
+      <ResolvedFileToPublish Include="@(ReactFiles)" RelativePath="wwwroot/react/%(RecursiveDir)%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+      <ResolvedFileToPublish Include="@(AngularFiles)" RelativePath="wwwroot/angular/%(RecursiveDir)%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+</Project>
